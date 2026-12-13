@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Engine.ShaderGraph.Compiler</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Turian.ShaderGraph.Tests"/>
+    </ItemGroup>
+
+    <!-- Editor and bake tool only: the game build never references this project, so the Slang compiler stays out of it. -->
+    <ItemGroup>
+        <ProjectReference Include="../Turian.Engine.ShaderGraph/Turian.Engine.ShaderGraph.csproj"/>
+        <PackageReference Include="Slangc.NET" Version="2026.19.0"/>
+    </ItemGroup>
+
+    <!-- The baker sources live in the brick's Editor folder, where the project compiles them into the editor assembly. -->
+    <ItemGroup>
+        <Compile Include="../../../Editor/ShaderGraphBaker.cs;../../../Editor/ShaderGraphAssetFiles.cs"/>
+        <Using Include="System;System.IO;Turian.Engine.Core;Turian.Engine.Graph"/>
+    </ItemGroup>
+
+</Project>

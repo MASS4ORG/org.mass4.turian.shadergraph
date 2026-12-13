@@ -1,0 +1,33 @@
+{
+  "id": "org.mass4.turian.shadergraph",
+  "version": "0.1.0",
+  "displayName": "Shader Graph",
+  "description": "Visual material graphs whose albedo output maps to the PBR material factors.",
+  "author": "MASS4",
+  "license": "MPL-2.0",
+  "categories": ["turian:graphics"],
+  "keywords": ["shader", "material", "graph", "node-graph", "pbr"],
+  "dependencies": {
+    "org.mass4.turian.graph": "^1.3.0"
+  },
+  "nuget": {
+    "Slangc.NET": "2026.19.0"
+  },
+  "roles": {
+    "source": "Brick~/Source",
+    "tests": "Brick~/Tests",
+    "precast": "Brick~/Precast",
+    "bake": "Brick~/Bake"
+  },
+  "exclude": [
+    "Brick~/Tests",
+    ".github",
+    ".gitignore",
+    ".local",
+    ".script-*.py",
+    ".script-*.cs",
+    ".script-*.sh",
+    ".script-*.ps1"
+  ],
+  "bake": "auto"
+}

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+        <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+        <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../Source/Turian.Engine.ShaderGraph/Turian.Engine.ShaderGraph.csproj"/>
+        <ProjectReference Include="../../Source/Turian.Engine.ShaderGraph.Compiler/Turian.Engine.ShaderGraph.Compiler.csproj"/>
+    </ItemGroup>
+
+    <!-- Test-only: the Slang compiler compiles generated shaders here, and a compute probe runs them on the Vulkan device. -->
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
+        <PackageReference Include="Silk.NET.Vulkan" Version="2.23.0"/>
+        <PackageReference Include="Slangc.NET" Version="2026.19.0"/>
+        <!-- The engine core under test builds against Attributes 7.5.0, the Studio host's version; the shader graph source pins 7.4.0. -->
+        <PackageReference Include="MASS4.Attributes" Version="7.5.0"/>
+        <PackageReference Include="xunit.v3" Version="4.0.2"/>
+    </ItemGroup>
+
+</Project>

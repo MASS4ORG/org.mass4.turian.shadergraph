@@ -1,0 +1,16 @@
+<Project>
+    <!-- The brick builds against a Turian checkout: a sibling of the bricks folder unless TurianDir is given. -->
+    <PropertyGroup>
+        <TurianDir Condition="'$(TurianDir)' == ''">$(MSBuildThisFileDirectory)../../../../Turian/</TurianDir>
+        <TurianDir>$([MSBuild]::NormalizeDirectory('$(TurianDir)'))</TurianDir>
+        <BrickDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)../..'))</BrickDir>
+    </PropertyGroup>
+
+    <!-- The graph brick this brick extends: a sibling checkout unless GraphBrickDir is given. -->
+    <PropertyGroup>
+        <GraphBrickDir Condition="'$(GraphBrickDir)' == ''">$(BrickDir)../org.mass4.turian.graph/</GraphBrickDir>
+        <GraphBrickDir>$([MSBuild]::NormalizeDirectory('$(GraphBrickDir)'))</GraphBrickDir>
+    </PropertyGroup>
+
+    <Import Project="$(TurianDir)Directory.Build.props"/>
+</Project>

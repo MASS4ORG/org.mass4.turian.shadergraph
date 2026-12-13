@@ -1,0 +1,6 @@
+<Project>
+    <!-- As in Turian: test names may use underscores. -->
+    <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+        <NoWarn>$(NoWarn);CA1707</NoWarn>
+    </PropertyGroup>
+</Project>

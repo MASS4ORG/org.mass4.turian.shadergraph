@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>0.1.0</Version>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Editor.ShaderGraph</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="$(TurianDir)Gaya/Gaya.Sdk/Gaya.Sdk.csproj"/>
+        <ProjectReference Include="$(TurianDir)Turian/Editor/Core/Turian.Editor.Core.csproj"/>
+        <ProjectReference Include="$(GraphBrickDir)Brick~/Source/Turian.Editor.Graph/Turian.Editor.Graph.csproj"/>
+        <ProjectReference Include="../Turian.Engine.ShaderGraph/Turian.Engine.ShaderGraph.csproj"/>
+        <PackageReference Include="Slangc.NET" Version="2026.19.0"/>
+    </ItemGroup>
+
+    <!-- The brick ships this assembly prebuilt in Brick~/Precast/editor, which only the editor loads. -->
+    <Target Name="PrecastEditorAssembly" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrickDir)Brick~/Precast/editor"/>
+        <!-- Bake-time only: the bake compiles Slang, so the editor needs the compiler and its natives beside it. -->
+        <ItemGroup>
+            <SlangFiles Include="$(NuGetPackageRoot)slangc.net/2026.19.0/lib/net10.0/Slangc.NET.dll"/>
+            <SlangFiles Include="$(NuGetPackageRoot)slangc.net/2026.19.0/runtimes/**/*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(SlangFiles)" DestinationFiles="@(SlangFiles->'$(BrickDir)Brick~/Precast/editor/%(Filename)%(Extension)')" Condition="'%(RecursiveDir)' == ''" SkipUnchangedFiles="true"/>
+        <Copy SourceFiles="@(SlangFiles)" DestinationFiles="@(SlangFiles->'$(BrickDir)Brick~/Precast/editor/runtimes/%(RecursiveDir)%(Filename)%(Extension)')" Condition="'%(RecursiveDir)' != ''" SkipUnchangedFiles="true"/>
+    </Target>
+
+    <ItemGroup>
+        <Compile Include="../../../Editor/**/*.cs" />
+    </ItemGroup>
+</Project>

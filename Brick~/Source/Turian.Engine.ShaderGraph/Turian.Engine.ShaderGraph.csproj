@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>0.1.0</Version>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <RootNamespace>Turian.Engine.ShaderGraph</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Turian.ShaderGraph.Tests"/>
+    </ItemGroup>
+
+    <!-- Internal libraries: the graph brick brings the MASS4.Graph packages (or local checkouts) transitively. -->
+    <ItemGroup>
+        <ProjectReference Include="$(TurianDir)Turian/Engine/Core/Turian.Engine.Core.csproj"/>
+        <ProjectReference Include="$(GraphBrickDir)Brick~/Source/Turian.Engine.Graph/Turian.Engine.Graph.csproj"/>
+    </ItemGroup>
+
+    <!-- Pinned to the Attributes version the engine loads: a floating restore picks a newer one and the precast will not load. -->
+    <ItemGroup>
+        <PackageReference Include="MASS4.Attributes" Version="7.4.0"/>
+    </ItemGroup>
+
+    <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->
+    <Target Name="PrecastRuntimeAssemblies" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrickDir)Brick~/Precast/lib"/>
+    </Target>
+
+    <ItemGroup>
+        <Compile Include="../../../Runtime/**/*.cs" />
+        <EmbeddedResource Include="../../../Runtime/*.slang" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+</Project>
