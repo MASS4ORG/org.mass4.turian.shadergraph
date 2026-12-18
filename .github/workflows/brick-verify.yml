@@ -14,3 +14,4 @@ jobs:
     uses: MASS4ORG/brick-workflows/.github/workflows/verify.yml@v2
     with:
       source-tests: Brick~/Tests/Turian.ShaderGraph.Tests/Turian.ShaderGraph.Tests.csproj
+      source-test-dependency: '{"repository":"MASS4ORG/org.mass4.turian.graph","ref":"v1.3.1","path":"org.mass4.turian.graph"}'

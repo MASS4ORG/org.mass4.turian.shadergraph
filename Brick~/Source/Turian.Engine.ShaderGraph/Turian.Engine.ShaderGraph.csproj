@@ -19,9 +19,9 @@
         <ProjectReference Include="$(GraphBrickDir)Brick~/Source/Turian.Engine.Graph/Turian.Engine.Graph.csproj"/>
     </ItemGroup>
 
-    <!-- Pinned to the Attributes version the engine loads: a floating restore picks a newer one and the precast will not load. -->
+    <!-- Floats with the engine, which references the same range. -->
     <ItemGroup>
-        <PackageReference Include="MASS4.Attributes" Version="7.4.0"/>
+        <PackageReference Include="MASS4.Attributes" Version="7.*"/>
     </ItemGroup>
 
     <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->
