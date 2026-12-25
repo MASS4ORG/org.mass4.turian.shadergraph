@@ -1,30 +1,6 @@
-// Declarations every generated shader shares: the global UBO and instance layout the standard shaders use, the fragment
-// input the vertex stage writes, the values a graph surface computes, and the integer-hash value noise. The generated
-// graphSurface and graphOffset functions follow this text.
-
-static const int uboLights = 10;
-static const int uboDirectionalLights = 4;
-static const float PI = 3.14159265359;
-
-struct PointLight {
-    float4 position;
-    float4 color;
-};
-
-struct DirectionalLight {
-    float4 direction; // xyz = direction the light travels, normalized
-    float4 color;     // rgb = color, w = intensity; zero intensity disables the slot
-};
-
-struct GlobalUbo {
-    column_major float4x4 projection;
-    column_major float4x4 view;
-    float4 front;
-    float4 ambientColor;
-    PointLight pointLights[uboLights];
-    DirectionalLight directionalLights[uboDirectionalLights];
-    float4 timing; // x = seconds the renderer has run
-};
+// Declarations every generated shader shares: the instance layout the standard shaders use, the fragment input the vertex
+// stage writes, the values a graph surface computes, and the integer-hash value noise. The engine's lighting.slang, with
+// the global UBO, comes before this text; the generated graphSurface and graphOffset functions follow it.
 
 struct InstanceData {
     column_major float4x4 model;
@@ -43,6 +19,7 @@ struct FragmentInput {
     [[vk::location(6)]] nointerpolation float4 fragInstanceColor;
     [[vk::location(7)]] nointerpolation float4 fragCustomData;
     [[vk::location(8)]] nointerpolation uint fragLayerMask;
+    float4 pixel : SV_Position;
 };
 
 struct SurfaceValues {

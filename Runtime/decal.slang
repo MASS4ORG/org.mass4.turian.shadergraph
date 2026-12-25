@@ -3,7 +3,6 @@
 // depth, discards it outside the unit box, and blends the graph's albedo over the target by its opacity. Keep the push
 // block in step with DecalPass in the Vulkan renderer.
 
-[[vk::binding(0, 0)]] ConstantBuffer<GlobalUbo> ubo;
 [[vk::binding(0, 1)]] Texture2D<float> sceneDepthTexture;
 
 struct DecalPush {

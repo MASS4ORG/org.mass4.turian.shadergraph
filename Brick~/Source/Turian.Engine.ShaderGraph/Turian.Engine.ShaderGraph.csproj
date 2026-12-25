@@ -32,5 +32,7 @@
     <ItemGroup>
         <Compile Include="../../../Runtime/**/*.cs" />
         <EmbeddedResource Include="../../../Runtime/*.slang" LogicalName="%(Filename)%(Extension)" />
+        <!-- The engine's own lighting, so a baked surface is lit like the standard shader. -->
+        <EmbeddedResource Include="$(TurianDir)Turian/Packages/org.mass4.turian.vulkan/Source~/Turian.Engine.Vulkan/Graphics/Lighting/lighting.slang" LogicalName="lighting.slang" />
     </ItemGroup>
 </Project>

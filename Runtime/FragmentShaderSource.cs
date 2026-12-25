@@ -12,10 +12,10 @@ public static class FragmentShaderSource
         return Common() + "\n" + surface.Source + "\n" + Fragment();
     }
 
-    /// <summary>The shared declarations every generated surface builds on.</summary>
-    internal static string Common() => Section("surfaceCommon.slang");
+    /// <summary>The engine's lighting and the declarations every generated surface builds on.</summary>
+    internal static string Common() => Section("lighting.slang") + "\n" + Section("surfaceCommon.slang");
 
-    /// <summary>The fragment stage: bindings, lighting and the entry point.</summary>
+    /// <summary>The fragment stages: the lit one and the depth one.</summary>
     internal static string Fragment() => Section("fragment.slang");
 
     internal static string Section(string name)

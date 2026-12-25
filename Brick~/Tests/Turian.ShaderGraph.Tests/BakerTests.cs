@@ -17,6 +17,8 @@ public sealed class BakerTests
 
         Assert.NotNull(material.SurfaceProgram);
         Assert.Equal(material.SurfaceProgram.Fragment, loaded?.SurfaceProgram?.Fragment);
+        Assert.NotEmpty(material.SurfaceProgram.Depth!);
+        Assert.Equal(material.SurfaceProgram.Depth, loaded?.SurfaceProgram?.Depth);
     }
 
     /// <summary>The baked properties stay what the factor bake sets; the program is added beside them.</summary>

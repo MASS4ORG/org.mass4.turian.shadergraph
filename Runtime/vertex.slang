@@ -2,7 +2,6 @@
 // offset, a world-space displacement, added before the view transform. Normals keep their unmoved direction. Keep the
 // transform and the outputs in step with standardShader.slang.
 
-[[vk::binding(0, 0)]] ConstantBuffer<GlobalUbo> ubo;
 [[vk::binding(0, 2)]] StructuredBuffer<InstanceData> instances;
 
 struct VertexInput {

@@ -90,6 +90,7 @@ public sealed class SurfaceTests
         var source = FragmentShaderSource.Compose(GenerateExample(name));
 
         Assert.NotEmpty(SurfaceSupport.Compile(source, "psMain", "fragment"));
+        Assert.NotEmpty(SurfaceSupport.Compile(source, "depthPsMain", "fragment"));
     }
 
     /// <summary>

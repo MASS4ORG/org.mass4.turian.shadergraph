@@ -38,7 +38,7 @@ public static class ShaderGraphBaker
         if (generated.ReadsSurface || offset is not null)
         {
             material.SurfaceProgram = new SurfaceProgram(
-                CompileFragment(generated), offset is null ? null : CompileVertex(offset));
+                CompileFragment(generated), offset is null ? null : CompileVertex(offset), CompileDepth(generated));
         }
 
         return material;
@@ -66,6 +66,14 @@ public static class ShaderGraphBaker
     {
         ArgumentNullException.ThrowIfNull(surface);
         return Compile(FragmentShaderSource.Compose(surface), "psMain", "fragment");
+    }
+
+    /// <summary>Compiles the stage a generated surface draws the geometry prepass and masked shadow maps with.</summary>
+    /// <exception cref="InvalidOperationException">The compiler rejects the generated source.</exception>
+    public static byte[] CompileDepth(GeneratedSurface surface)
+    {
+        ArgumentNullException.ThrowIfNull(surface);
+        return Compile(FragmentShaderSource.Compose(surface), "depthPsMain", "fragment");
     }
 
     /// <summary>Compiles the composed vertex shader of a generated offset to SPIR-V with the pinned Slang compiler.</summary>
