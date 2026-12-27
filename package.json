@@ -1,6 +1,6 @@
 {
   "id": "org.mass4.turian.shadergraph",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Shader Graph",
   "description": "Visual material graphs whose albedo output maps to the PBR material factors.",
   "author": "MASS4",
