@@ -21,7 +21,7 @@
 
     <!-- Floats with the engine, which references the same range. -->
     <ItemGroup>
-        <PackageReference Include="MASS4.Attributes" Version="7.*"/>
+        <PackageReference Include="MASS4.Attributes" Version="8.*"/>
     </ItemGroup>
 
     <!-- The brick ships its assembly prebuilt in Brick~/Precast/lib; games and the editor load it from there. -->

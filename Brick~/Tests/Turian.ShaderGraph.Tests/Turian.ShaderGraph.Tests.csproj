@@ -24,7 +24,7 @@
         <PackageReference Include="Silk.NET.Vulkan" Version="2.23.0"/>
         <PackageReference Include="Slangc.NET" Version="2026.19.0"/>
         <!-- The engine core under test builds against the Studio host's Attributes; float with it. -->
-        <PackageReference Include="MASS4.Attributes" Version="7.*"/>
+        <PackageReference Include="MASS4.Attributes" Version="8.*"/>
         <PackageReference Include="xunit.v3" Version="4.0.2"/>
     </ItemGroup>
 

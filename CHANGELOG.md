@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Change: take sizes from the theme
+
 ## [1.1.0]
 
 - Added: lighting and depth passes
