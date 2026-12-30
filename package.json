@@ -8,7 +8,7 @@
   "categories": ["turian:graphics"],
   "keywords": ["shader", "material", "graph", "node-graph", "pbr"],
   "dependencies": {
-    "org.mass4.turian.graph": "^1.3.0"
+    "org.mass4.turian.graph": "^2.0.0"
   },
   "nuget": {
     "Slangc.NET": "2026.19.0"
